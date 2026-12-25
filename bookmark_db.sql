@@ -1,0 +1,14 @@
+CREATE DATABASE IF NOT EXISTS gs_bookmark_db CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE gs_bookmark_db;
+
+CREATE TABLE IF NOT EXISTS bookmarks (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    title VARCHAR(128) NOT NULL,
+    url TEXT NOT NULL,
+    category VARCHAR(64) NOT NULL,
+    rating VARCHAR(32) NOT NULL,
+    status VARCHAR(32) NOT NULL,
+    memo TEXT,
+    tag VARCHAR(128),
+    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
